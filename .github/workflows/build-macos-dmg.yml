@@ -1,0 +1,59 @@
+name: Build macOS DMG (SpecLab IR)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    tags:
+      - 'v*'
+
+jobs:
+  build-macos-dmg:
+    runs-on: macos-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: AppleSilicon-M1-M4
+            target: aarch64-apple-darwin
+          - arch: Intel-x86_64
+            target: x86_64-apple-darwin
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+
+      - name: Rust cargo cache
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: './src-tauri -> target'
+
+      - name: Install frontend dependencies
+        run: npm install
+
+      - name: Generate macOS app icon & ICNS bundle
+        run: |
+          node scripts/generate-icon.mjs
+          npx --yes @tauri-apps/cli@2 icon src-tauri/icons/app-icon.png
+
+      - name: Build macOS DMG installer
+        run: npx --yes @tauri-apps/cli@2 build --target ${{ matrix.target }} --bundles dmg
+
+      - name: Upload macOS DMG artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SpecLab-IR-macOS-${{ matrix.arch }}
+          path: src-tauri/target/${{ matrix.target }}/release/bundle/dmg/*.dmg
+          if-no-files-found: error

@@ -1,0 +1,6 @@
+{
+  "name": "SpecLab IR",
+  "description": "macOS 风格红外光谱（FTIR）数据分析工作台：已知结构置信区间峰归属、手动分子绘制实时拟合、3D 球棍模型振动可视化、自动标峰与分峰拟合、OMNIC 常规光谱处理及本地算法光谱指纹识别。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

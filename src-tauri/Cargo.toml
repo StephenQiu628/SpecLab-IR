@@ -1,0 +1,18 @@
+[package]
+name = "speclab-ir"
+version = "1.0.0"
+description = "SpecLab IR — Offline FTIR Spectroscopy Analysis & 3D Vibrational Workbench"
+authors = ["SpecLab IR"]
+edition = "2021"
+
+[lib]
+name = "speclab_ir_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
