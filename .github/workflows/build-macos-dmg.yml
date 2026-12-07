@@ -28,7 +28,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
 
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@stable
@@ -37,11 +36,12 @@ jobs:
 
       - name: Rust cargo cache
         uses: swatinem/rust-cache@v2
+        continue-on-error: true
         with:
           workspaces: './src-tauri -> target'
 
       - name: Install frontend dependencies
-        run: npm install
+        run: npm install --legacy-peer-deps
 
       - name: Generate macOS app icon & ICNS bundle
         run: |
